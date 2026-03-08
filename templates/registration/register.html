@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center align-items-stretch g-3">
+  <div class="col-lg-4 d-none d-lg-block">
+    <aside class="register-hero-panel h-100 rounded-4 p-4">
+      <p class="register-eyebrow mb-2">{% trans "Welcome" %}</p>
+      <h4 class="mb-2">{% trans "Create your Tarot space" %}</h4>
+      <p class="text-muted small mb-4">{% trans "Pick the mode that matches how you want to use this website." %}</p>
+
+      <div class="register-mode-card mb-2">
+        <h6 class="mb-1">{% trans "General User" %}</h6>
+        <p class="small mb-0 text-muted">{% trans "Daily Card, Self Reading, and Card Library." %}</p>
+      </div>
+      <div class="register-mode-card">
+        <h6 class="mb-1">{% trans "Training User" %}</h6>
+        <p class="small mb-0 text-muted">{% trans "Unlock Quiz, Journal, and structured spread practice." %}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="col-md-8 col-lg-7">
+    <div class="card border-0 shadow-sm rounded-4 register-form-card">
+      <div class="card-body p-4 p-md-5">
+        <h3 class="mb-1">{% trans "Create Account" %}</h3>
+        <p class="text-muted small mb-4">{% trans "Start in General mode and switch anytime in Profile." %}</p>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2">
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+              {{ form.username }}
+              {% for error in form.username.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+              {{ form.email }}
+              {% for error in form.email.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="{{ form.usage_mode.id_for_label }}">{{ form.usage_mode.label }}</label>
+              {{ form.usage_mode }}
+              <div class="form-text">{% trans "General = user-friendly guidance, Training = advanced practice tools." %}</div>
+              {% for error in form.usage_mode.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+              {{ form.password1 }}
+              {% if form.password1.help_text %}
+                <div class="form-text small">{{ form.password1.help_text|safe }}</div>
+              {% endif %}
+              {% for error in form.password1.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+              {{ form.password2 }}
+              {% if form.password2.help_text %}
+                <div class="form-text small">{{ form.password2.help_text|safe }}</div>
+              {% endif %}
+              {% for error in form.password2.errors %}
+                <div class="text-danger small mt-1">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <button class="btn btn-warning w-100 mt-4" type="submit">{% trans "Register" %}</button>
+          <p class="small text-muted mt-3 mb-0">{% trans "Already have an account?" %} <a href="{% url 'login' %}">{% trans "Sign in" %}</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

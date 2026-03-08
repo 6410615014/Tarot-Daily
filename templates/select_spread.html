@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="spread-choice-hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+    <div>
+      <span class="spread-choice-eyebrow">{% trans "Training Mode" %}</span>
+      <h2 class="mb-2">{% trans "Select Spread" %}</h2>
+      <p class="mb-0 spread-choice-subtitle">
+        {% trans "Choose a layout that matches your practice goal, then place cards by each position." %}
+      </p>
+    </div>
+    <div class="spread-choice-meta">
+      <span class="badge rounded-pill text-bg-dark px-3 py-2">{% trans "Training Mode Ready" %}</span>
+      <span class="spread-count-pill">
+        <strong>{{ spreads|length }}</strong> {% trans "Spread options" %}
+      </span>
+    </div>
+  </div>
+
+  <div class="spread-step-row mt-4">
+    <div class="spread-step-item">
+      <span class="spread-step-index">1</span>
+      <div>
+        <h6 class="mb-1">{% trans "Pick Layout" %}</h6>
+        <small>{% trans "Single, 3-card, 5-card, or Celtic-style." %}</small>
+      </div>
+    </div>
+    <div class="spread-step-item">
+      <span class="spread-step-index">2</span>
+      <div>
+        <h6 class="mb-1">{% trans "Select Cards" %}</h6>
+        <small>{% trans "Assign cards to each position from your real deck." %}</small>
+      </div>
+    </div>
+    <div class="spread-step-item">
+      <span class="spread-step-index">3</span>
+      <div>
+        <h6 class="mb-1">{% trans "Compare Meanings" %}</h6>
+        <small>{% trans "See position-based interpretation and reflect." %}</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  {% for spread in spreads %}
+  <div class="col-lg-6">
+    <article class="card spread-choice-card spread-card h-100 border-0 rounded-4">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+          <div>
+            <h4 class="mb-1">{% trans spread.name %}</h4>
+            <p class="text-muted mb-0">{% trans spread.description %}</p>
+          </div>
+          <span class="spread-size-badge">{{ spread.number_of_cards }} {% trans "cards" %}</span>
+        </div>
+
+        <div class="spread-position-preview">
+          {% for position in spread.positions.all %}
+          <div class="spread-position-chip">
+            <span class="position-index">{{ position.position_number }}</span>
+            <span class="position-name">{% trans position.position_name %}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-0 p-4 pt-0">
+        <a href="{% url 'card_input' spread.id %}" class="btn btn-warning w-100 spread-cta-btn">
+          {% trans "Choose This Spread" %}
+        </a>
+      </div>
+    </article>
+  </div>
+  {% empty %}
+  <p>{% trans "No spreads available. Run" %} <code>python manage.py seed_spreads</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

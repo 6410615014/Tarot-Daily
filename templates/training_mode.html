@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <div>
+    <h2 class="mb-1">{% trans "Training Mode" %}</h2>
+    <p class="text-muted mb-0">{% trans "Write your interpretation before revealing card meanings." %}</p>
+  </div>
+  <a class="btn btn-outline-dark" href="{% url 'reading_result' reading.id %}">{% trans "Go to Full Result" %}</a>
+</div>
+
+<form method="post" class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-4">
+    {% csrf_token %}
+    <div class="mb-3">
+      <label class="form-label" for="id_user_interpretation">{% trans "Write your interpretation" %}</label>
+      {{ form.user_interpretation }}
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="id_reflection">{% trans "Reflection" %}</label>
+      {{ form.reflection }}
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <button type="submit" class="btn btn-dark" name="save_only">{% trans "Save Draft" %}</button>
+      <button type="submit" class="btn btn-warning" name="save_reveal">{% trans "Reveal Meaning" %}</button>
+    </div>
+  </div>
+</form>
+
+{% if reveal_meanings %}
+<div class="row g-3 mb-4">
+  {% for rc in reading_cards %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card h-100 border-0 shadow-sm">
+      {% if rc.card.display_image_url %}
+        <img src="{{ rc.card.display_image_url }}" class="card-img-top reading-card-image" alt="{{ rc.card.name }}" loading="lazy">
+      {% endif %}
+      <div class="card-body">
+        <h6 class="text-muted">{% trans rc.position.position_name %}</h6>
+        <h5>{{ rc.card.name }} ({{ rc.orientation|title }})</h5>
+        {% if rc.card.thai_pronunciation %}
+          <p class="thai-reading">{{ rc.card.thai_pronunciation }}</p>
+        {% endif %}
+        <p class="small">
+          <strong>{% trans "Keywords" %}:</strong>
+          {% if LANGUAGE_CODE == 'th' and rc.card.keywords_th %}{{ rc.card.keywords_th }}{% else %}{{ rc.card.keywords }}{% endif %}
+        </p>
+        {% if rc.orientation == 'reversed' %}
+          <p>{% if LANGUAGE_CODE == 'th' and rc.card.meaning_reversed_th %}{{ rc.card.meaning_reversed_th }}{% else %}{{ rc.card.meaning_reversed }}{% endif %}</p>
+        {% else %}
+          <p>{% if LANGUAGE_CODE == 'th' and rc.card.meaning_upright_th %}{{ rc.card.meaning_upright_th }}{% else %}{{ rc.card.meaning_upright }}{% endif %}</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <h4>{% trans "Summary Interpretation" %}</h4>
+    <p class="mb-0">{{ summary|linebreaksbr }}</p>
+  </div>
+</div>
+
+{% if confidence %}
+<div class="card border-0 shadow-sm mt-3 confidence-card">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <h5 class="mb-0">
+        {% trans "Confidence Indicator" %}
+        <button type="button" class="confidence-help" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ confidence.tooltip_text }}" aria-label="{% trans 'Confidence formula explanation' %}">?</button>
+      </h5>
+      <span class="confidence-pill">{{ confidence.score }}% · {{ confidence.level }} · {{ confidence.profile }}</span>
+    </div>
+    <div class="confidence-meter mb-2">
+      <div class="confidence-meter-fill" style="width: {{ confidence.score }}%;"></div>
+    </div>
+    <p class="small text-muted mb-1">{{ confidence.insight }}</p>
+    <p class="small text-muted mb-1">{{ confidence.formula_hint }}</p>
+    <p class="small mb-0">
+      <strong>{% trans "Card balance" %}:</strong> {{ confidence.balance_score }}% |
+      <strong>{% trans "Theme coherence" %}:</strong> {{ confidence.coherence_score }}% |
+      <strong>{% trans "Spread depth" %}:</strong> {{ confidence.depth_score }}%
+    </p>
+  </div>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

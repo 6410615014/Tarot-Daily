@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h2 class="mb-1">{% trans "Quiz Mode" %}</h2>
+    <p class="text-muted mb-0">
+      {% if mode == 'mistakes' %}
+        {% trans "Mistake Practice: focus on cards you usually miss." %}
+      {% else %}
+        {% trans "Pick the keyword that best matches the card." %}
+      {% endif %}
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if mistake_rows %}
+      <a class="btn btn-outline-dark" href="{% url 'quiz_mode' %}?practice=mistakes">{% trans "Practice Mistakes" %}</a>
+    {% endif %}
+    {% if mode == 'mistakes' %}
+      <a class="btn btn-outline-secondary" href="{% url 'quiz_mode' %}?mode=normal">{% trans "Back to Full Deck" %}</a>
+    {% endif %}
+    <a class="btn btn-outline-dark" href="{% url 'quiz_mode' %}?reset=1">{% trans "Restart Quiz" %}</a>
+  </div>
+</div>
+
+{% if quiz_finished %}
+  <div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4 p-md-5 text-center">
+      <h4 class="mb-2">
+        {% if mode == 'mistakes' %}
+          {% trans "Mistake Practice Complete" %}
+        {% else %}
+          {% trans "Quiz Complete" %}
+        {% endif %}
+      </h4>
+      <p class="text-muted">
+        {% if mode == 'mistakes' %}
+          {% trans "You completed your weak-card review round." %}
+        {% else %}
+          {% trans "You answered all available cards." %}
+        {% endif %}
+      </p>
+      <p class="mb-1"><strong>{% trans "Score" %}:</strong> {{ score }} / {{ total }}</p>
+      <p class="mb-4"><strong>{% trans "Accuracy" %}:</strong> {{ accuracy }}%</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        {% if mistake_rows %}
+          <a class="btn btn-dark" href="{% url 'quiz_mode' %}?practice=mistakes">{% trans "Practice Mistakes Again" %}</a>
+        {% endif %}
+        <a class="btn btn-warning" href="{% url 'quiz_mode' %}?reset=1">{% trans "Try Again" %}</a>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card-body p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+        <p class="mb-0"><strong>{% trans "Score" %}:</strong> {{ score }} / {{ total }}</p>
+        <p class="mb-0 text-muted">{% trans "Progress" %}: {{ progress_done }} / {{ progress_total }}</p>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuenow="{{ progress_done }}" aria-valuemin="0" aria-valuemax="{{ progress_total }}">
+        <div class="progress-bar bg-dark" style="width: {% widthratio progress_done progress_total 100 %}%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm rounded-4 h-100">
+        <img
+          src="{% if question_card.display_image_url %}{{ question_card.display_image_url }}{% else %}{% static 'img/card-placeholder.svg' %}{% endif %}"
+          class="card-img-top reading-card-image"
+          alt="{{ question_card.name }}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='{% static 'img/card-placeholder.svg' %}';"
+        >
+        <div class="card-body p-4">
+          <h5 class="mb-1">{{ question_card.name }}</h5>
+          {% if question_card.thai_pronunciation %}
+            <p class="small text-muted mb-0">{{ question_card.thai_pronunciation }}</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <form method="post" class="card border-0 shadow-sm rounded-4 h-100">
+        <div class="card-body p-4">
+          {% csrf_token %}
+          <h5 class="mb-3">{% trans "Which keyword fits this card best?" %}</h5>
+          <div class="d-grid gap-2">
+            {% for option in options %}
+              <label class="btn btn-outline-secondary text-start py-2">
+                <input class="form-check-input me-2" type="radio" name="answer" value="{{ option }}" required>
+                {{ option }}
+              </label>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn btn-warning mt-3">{% trans "Submit Answer" %}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endif %}
+
+{% if mistake_rows %}
+  <div class="card border-0 shadow-sm rounded-4 mt-3">
+    <div class="card-body p-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h5 class="mb-0">{% trans "Mistake Review" %}</h5>
+        <small class="text-muted">{% trans "Cards with highest miss count appear first." %}</small>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>{% trans "Card" %}</th>
+              <th>{% trans "Wrong" %}</th>
+              <th>{% trans "Correct" %}</th>
+              <th>{% trans "Accuracy" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in mistake_rows %}
+              <tr>
+                <td>
+                  <strong>{{ row.card.name }}</strong>
+                  {% if row.card.thai_pronunciation %}
+                    <div class="small text-muted">{{ row.card.thai_pronunciation }}</div>
+                  {% endif %}
+                </td>
+                <td>{{ row.wrong }}</td>
+                <td>{{ row.right }}</td>
+                <td>{{ row.accuracy }}%</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<h2 class="mb-2">{% trans "Daily Tarot Card" %}</h2>
+<p class="text-muted mb-4">{% trans "Pick one card from the semicircle deck and reveal your guidance." %}</p>
+
+{% if cards %}
+<section class="daily-draw-stage card border-0 shadow-sm p-3 p-md-4 mb-4">
+  <div class="daily-draw-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <span class="badge text-bg-dark">78 {% trans "Cards" %}</span>
+    <div class="d-flex gap-2">
+      <button id="dailyShuffleBtn" class="btn btn-sm btn-outline-dark" type="button">{% trans "Shuffle" %}</button>
+      <button id="dailyResetBtn" class="btn btn-sm btn-outline-dark" type="button">{% trans "Reset" %}</button>
+    </div>
+  </div>
+
+  <div id="dailyDeck" class="daily-semicircle-deck" aria-label="{% trans 'Tarot deck' %}" data-draw-label-prefix="{% trans 'Draw card' %}" data-detail-pattern="{% url 'card_detail' 999999 %}"></div>
+
+  <div id="dailyReveal" class="daily-reveal card border-0 shadow-sm mt-4 d-none">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <img id="dailyRevealImage" class="reading-card-image w-100 h-100" alt="{% trans 'Daily card' %}" loading="lazy">
+      </div>
+      <div class="col-md-8">
+        <div class="card-body p-4">
+          <h3 id="dailyRevealName" class="mb-1"></h3>
+          <p id="dailyRevealThai" class="thai-reading mb-2"></p>
+          <p class="small text-muted mb-2"><strong>{% trans "Keywords" %}:</strong> <span id="dailyRevealKeywords"></span></p>
+          <p class="mb-2"><strong>{% trans "Meaning" %}:</strong> <span id="dailyRevealMeaning"></span></p>
+          <p class="mb-3"><strong>{% trans "Advice for today" %}:</strong> <span id="dailyRevealAdvice"></span></p>
+          <a id="dailyRevealDetailLink" href="#" class="btn btn-sm btn-outline-dark">{% trans "View full detail" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="dailyCardPool" class="d-none">
+  {% for card in cards %}
+    <div
+      data-id="{{ card.id }}"
+      data-name="{{ card.name|escape }}"
+      data-thai="{{ card.thai_pronunciation|default:''|escape }}"
+      data-image="{{ card.display_image_url|escape }}"
+      data-keywords="{% if LANGUAGE_CODE == 'th' and card.keywords_th %}{{ card.keywords_th|escape }}{% else %}{{ card.keywords|escape }}{% endif %}"
+      data-meaning="{% if LANGUAGE_CODE == 'th' and card.meaning_upright_th %}{{ card.meaning_upright_th|escape }}{% else %}{{ card.meaning_upright|escape }}{% endif %}"
+      data-advice-prefix="{% if LANGUAGE_CODE == 'th' %}คำแนะนำวันนี้: โฟกัสเรื่อง{% else %}Today's guidance: focus on{% endif %}"
+      data-advice-suffix="{% if LANGUAGE_CODE == 'th' %}และลงมืออย่างมีสติ{% else %}in your actions.{% endif %}"
+    ></div>
+  {% endfor %}
+</div>
+{% else %}
+  <p>{% trans "No cards found. Run" %} <code>python manage.py seed_cards</code>.</p>
+{% endif %}
+{% endblock %}

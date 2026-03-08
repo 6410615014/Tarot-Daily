@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<h2 class="mb-1">{% trans "Card Input" %}: {% trans spread.name %}</h2>
+<p class="text-muted mb-4">{% trans "Fill in cards from your real draw and choose each orientation." %}</p>
+
+<form method="post" enctype="multipart/form-data" class="card shadow-sm border-0" id="cardInputForm" data-recheck-alert-prefix="{% trans 'Please confirm the recheck image for position' %}" data-default-card-preview="{% trans 'Card preview' %}">
+  <div class="card-body p-4">
+    {% csrf_token %}
+    <div class="mb-4">
+      <label class="form-label" for="id_question">{% trans "Question" %}</label>
+      {{ question_form.question }}
+      {% if question_form.question.errors %}
+        <div class="profile-field-error">{{ question_form.question.errors|join:", " }}</div>
+      {% endif %}
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="id_question_category">{% trans "Question category" %}</label>
+      {{ question_form.question_category }}
+      {% if question_form.question_category.errors %}
+        <div class="profile-field-error">{{ question_form.question_category.errors|join:", " }}</div>
+      {% endif %}
+    </div>
+    <div class="mb-4">
+      <label class="form-label" for="id_question_subcategory">{% trans "Question subcategory" %}</label>
+      {{ question_form.question_subcategory }}
+      {% if question_form.question_subcategory.errors %}
+        <div class="profile-field-error">{{ question_form.question_subcategory.errors|join:", " }}</div>
+      {% endif %}
+    </div>
+
+    <div class="row g-4 tarot-board">
+      {% for position in positions %}
+      <div class="col-md-6 col-lg-4">
+        <div class="position-panel h-100 p-3 rounded-3 border">
+          <div class="d-flex justify-content-between">
+            <h5 class="mb-1">{% trans "Position" %} {{ position.position_number }}</h5>
+            <span class="small text-muted">{% trans position.position_name %}</span>
+          </div>
+          <p class="small text-muted mb-3">{% trans position.description %}</p>
+
+          <label class="form-label" for="card_{{ position.id }}">{% trans "Select Card" %}</label>
+          <select class="form-select card-selector mb-3" name="card_{{ position.id }}" id="card_{{ position.id }}" data-preview="preview_{{ position.id }}" data-recheck-ref="selected_ref_{{ position.id }}" data-recheck-name="selected_name_{{ position.id }}">
+            <option value="">{% trans "Choose a card" %}</option>
+            {% for card in cards %}
+              <option value="{{ card.id }}" data-img="{{ card.display_image_url }}" data-name="{{ card.name }}" {% if position.selected_card_id == card.id|stringformat:'s' %}selected{% endif %}>
+                {{ card.name }}{% if card.thai_pronunciation %} ({{ card.thai_pronunciation }}){% endif %}
+              </option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label" for="orientation_{{ position.id }}">{% trans "Orientation" %}</label>
+          <select class="form-select mb-3" name="orientation_{{ position.id }}" id="orientation_{{ position.id }}">
+            {% for value, label in orientation_choices %}
+              <option value="{{ value }}" {% if position.selected_orientation == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label" for="photo_{{ position.id }}">{% trans "Attach photo / capture this card" %}</label>
+          <input
+            type="file"
+            class="form-control position-photo-input mb-2"
+            name="photo_{{ position.id }}"
+            id="photo_{{ position.id }}"
+            accept="image/*"
+            capture="environment"
+            data-photo-preview="uploaded_preview_{{ position.id }}"
+            data-recheck-panel="recheck_panel_{{ position.id }}"
+            data-recheck-uploaded="uploaded_recheck_{{ position.id }}"
+            data-recheck-checkbox="recheck_confirm_{{ position.id }}"
+          >
+          <div class="form-text mb-3">{% trans "On mobile, this can open your camera directly." %}</div>
+
+          <img id="preview_{{ position.id }}" class="img-fluid rounded shadow-sm d-none card-preview" alt="{% trans 'Card preview' %}" loading="lazy">
+          <img id="uploaded_preview_{{ position.id }}" class="img-fluid rounded shadow-sm d-none card-preview mt-2" alt="{% trans 'Uploaded card photo' %}" loading="lazy">
+
+          <div id="recheck_panel_{{ position.id }}" class="recheck-panel d-none mt-3">
+            <p class="small fw-semibold mb-2">{% trans "Recheck before saving" %}</p>
+            <div class="row g-2">
+              <div class="col-6">
+                <p class="small text-muted mb-1">{% trans "Selected card" %}</p>
+                <img id="selected_ref_{{ position.id }}" class="img-fluid rounded border d-none" alt="{% trans 'Selected card reference' %}" loading="lazy">
+                <p id="selected_name_{{ position.id }}" class="small mb-0 mt-1 text-muted"></p>
+              </div>
+              <div class="col-6">
+                <p class="small text-muted mb-1">{% trans "Attached photo" %}</p>
+                <img id="uploaded_recheck_{{ position.id }}" class="img-fluid rounded border d-none" alt="{% trans 'Uploaded card for recheck' %}" loading="lazy">
+              </div>
+            </div>
+            <div class="form-check mt-2">
+              <input class="form-check-input recheck-confirm" type="checkbox" id="recheck_confirm_{{ position.id }}" data-position="{{ position.position_number }}">
+              <label class="form-check-label small" for="recheck_confirm_{{ position.id }}">
+                {% trans "I confirm this photo matches the selected card for this position." %}
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <button class="btn btn-warning mt-4" type="submit">{% trans "Save Cards and Start Training" %}</button>
+  </div>
+</form>
+{{ question_subcategory_map_json|json_script:"question-subcategory-map" }}
+{% endblock %}

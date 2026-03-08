@@ -1,0 +1,909 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: tarot_training\n"
+"POT-Creation-Date: 2026-03-08 00:00+0000\n"
+"PO-Revision-Date: 2026-03-08 00:00+0000\n"
+"Last-Translator: GitHub Copilot\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Tarot Training Platform"
+msgstr "แพลตฟอร์มฝึกอ่านไพ่ทาโรต์"
+
+msgid "Tarot Training"
+msgstr "ฝึกอ่านไพ่ทาโรต์"
+
+msgid "Home"
+msgstr "หน้าแรก"
+
+msgid "Start Reading"
+msgstr "เริ่มการอ่านไพ่"
+
+msgid "Card Library"
+msgstr "คลังไพ่"
+
+msgid "Journal"
+msgstr "บันทึก"
+
+msgid "Daily Card"
+msgstr "ไพ่ประจำวัน"
+
+msgid "Login"
+msgstr "เข้าสู่ระบบ"
+
+msgid "Logout"
+msgstr "ออกจากระบบ"
+
+msgid "Register"
+msgstr "สมัครสมาชิก"
+
+msgid "Select Spread"
+msgstr "เลือกสเปรด"
+
+msgid "Training Mode Ready"
+msgstr "พร้อมโหมดฝึก"
+
+msgid "cards"
+msgstr "ใบ"
+
+msgid "Cards"
+msgstr "ใบ"
+
+msgid "Choose This Spread"
+msgstr "เลือกสเปรดนี้"
+
+msgid "No spreads available. Run"
+msgstr "ยังไม่มีสเปรด กรุณารัน"
+
+msgid "Card Input"
+msgstr "กรอกไพ่"
+
+msgid "Fill in cards from your real draw and choose each orientation."
+msgstr "กรอกไพ่จากการจับจริงและเลือกทิศทางของไพ่แต่ละใบ"
+
+msgid "Question"
+msgstr "คำถาม"
+
+msgid "Position"
+msgstr "ตำแหน่ง"
+
+msgid "Select Card"
+msgstr "เลือกไพ่"
+
+msgid "Choose a card"
+msgstr "เลือกไพ่หนึ่งใบ"
+
+msgid "Orientation"
+msgstr "ทิศทางไพ่"
+
+msgid "Save Cards and Start Training"
+msgstr "บันทึกไพ่และเริ่มฝึกอ่าน"
+
+msgid "Reading Result"
+msgstr "ผลการอ่านไพ่"
+
+msgid "Keywords"
+msgstr "คีย์เวิร์ด"
+
+msgid "Summary Interpretation"
+msgstr "สรุปคำทำนาย"
+
+msgid "Training Mode"
+msgstr "โหมดฝึก"
+
+msgid "Write your interpretation before revealing card meanings."
+msgstr "เขียนคำทำนายของคุณก่อนเปิดดูความหมายไพ่"
+
+msgid "Go to Full Result"
+msgstr "ไปหน้าผลลัพธ์เต็ม"
+
+msgid "Write your interpretation"
+msgstr "เขียนคำทำนายของคุณ"
+
+msgid "Reflection"
+msgstr "การสะท้อนผล"
+
+msgid "Save Draft"
+msgstr "บันทึกฉบับร่าง"
+
+msgid "Reveal Meaning"
+msgstr "เปิดดูความหมาย"
+
+msgid "Upright"
+msgstr "ไพ่ตั้งตรง"
+
+msgid "Reversed"
+msgstr "ไพ่กลับหัว"
+
+msgid "Tarot Journal"
+msgstr "บันทึกทาโรต์"
+
+msgid "Your Interpretation"
+msgstr "คำทำนายของคุณ"
+
+msgid "View Reading Result"
+msgstr "ดูผลการอ่านไพ่"
+
+msgid "No journal entries yet. Start a reading to build your practice history."
+msgstr "ยังไม่มีบันทึก เริ่มการอ่านไพ่เพื่อสะสมประวัติการฝึก"
+
+msgid "Daily Tarot Card"
+msgstr "ไพ่ทาโรต์ประจำวัน"
+
+msgid "Meaning"
+msgstr "ความหมาย"
+
+msgid "Advice for today"
+msgstr "คำแนะนำประจำวัน"
+
+msgid "No cards found. Run"
+msgstr "ไม่พบข้อมูลไพ่ กรุณารัน"
+
+msgid "Sign in"
+msgstr "เข้าสู่ระบบ"
+
+msgid "No account?"
+msgstr "ยังไม่มีบัญชี?"
+
+msgid "Create one"
+msgstr "สร้างบัญชี"
+
+msgid "Create Account"
+msgstr "สร้างบัญชี"
+
+msgid "Profile"
+msgstr "โปรไฟล์"
+
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+msgid "Email"
+msgstr "อีเมล"
+
+msgid "A Tarot Reading Assistant to help beginners practice interpretation with structure, reflection, and feedback."
+msgstr "ผู้ช่วยอ่านไพ่ทาโรต์สำหรับผู้เริ่มต้น ให้ฝึกตีความอย่างเป็นระบบ พร้อมการสะท้อนผลและฟีดแบ็ก"
+
+msgid "1. Select Spread"
+msgstr "1. เลือกสเปรด"
+
+msgid "Choose 1, 3, 5, or 10-card layouts designed for structured practice."
+msgstr "เลือกเลย์เอาต์ 1, 3, 5 หรือ 10 ใบ ที่ออกแบบมาสำหรับการฝึกอย่างเป็นระบบ"
+
+msgid "2. Input Real Draw"
+msgstr "2. กรอกผลการจับจริง"
+
+msgid "Enter cards you physically drew and set orientation as upright or reversed."
+msgstr "กรอกไพ่ที่คุณจับจริงและกำหนดทิศทางเป็นตั้งตรงหรือกลับหัว"
+
+msgid "3. Train and Reflect"
+msgstr "3. ฝึกและสะท้อนผล"
+
+msgid "Write your interpretation first, then reveal meanings and save progress in your journal."
+msgstr "เขียนคำทำนายของคุณก่อน จากนั้นค่อยเปิดความหมายและบันทึกความคืบหน้าในสมุดบันทึก"
+
+msgid "Your question"
+msgstr "คำถามของคุณ"
+
+msgid "What do you want clarity on today?"
+msgstr "วันนี้คุณอยากได้ความชัดเจนเรื่องอะไร?"
+
+msgid "This reading has no cards yet. Start with a spread to generate an interpretation summary."
+msgstr "การอ่านไพ่นี้ยังไม่มีไพ่ เริ่มจากเลือกสเปรดเพื่อสร้างสรุปคำทำนาย"
+
+msgid "change and reflection"
+msgstr "การเปลี่ยนแปลงและการสะท้อนผล"
+
+msgid "The spread suggests a journey centered on %(themes)s. "
+msgstr "สเปรดนี้สะท้อนเส้นทางที่มีแกนหลักอยู่ที่ %(themes)s "
+
+msgid "Take this as guidance to stay aware of your choices and align actions with your question."
+msgstr "ใช้สิ่งนี้เป็นแนวทางเพื่อมีสติกับการตัดสินใจ และปรับการกระทำให้สอดคล้องกับคำถามของคุณ"
+
+msgid "This spread has no positions configured yet."
+msgstr "สเปรดนี้ยังไม่ได้ตั้งค่าตำแหน่งไพ่"
+
+msgid "Cards saved. Start your training interpretation now."
+msgstr "บันทึกไพ่เรียบร้อยแล้ว เริ่มฝึกเขียนคำทำนายได้เลย"
+
+msgid "Your interpretation is saved. Meanings are now revealed for comparison."
+msgstr "บันทึกคำทำนายของคุณแล้ว ตอนนี้เปิดความหมายเพื่อเปรียบเทียบได้"
+
+msgid "Draft saved in Tarot Journal."
+msgstr "บันทึกฉบับร่างลงในสมุดบันทึกทาโรต์แล้ว"
+
+msgid "Account created successfully. Please log in."
+msgstr "สร้างบัญชีสำเร็จ กรุณาเข้าสู่ระบบ"
+
+msgid "Pick one card from the semicircle deck and reveal your guidance."
+msgstr "เลือกไพ่ 1 ใบจากพัดไพ่ครึ่งวงกลม แล้วเปิดคำแนะนำประจำวันของคุณ"
+
+msgid "Shuffle"
+msgstr "สับไพ่"
+
+msgid "Reset"
+msgstr "เริ่มใหม่"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Spread options"
+msgstr "ตัวเลือกสเปรด"
+
+msgid "Choose a layout that matches your practice goal, then place cards by each position."
+msgstr "เลือกเลย์เอาต์ให้เหมาะกับเป้าหมายการฝึก แล้ววางไพ่ตามแต่ละตำแหน่ง"
+
+msgid "Pick Layout"
+msgstr "เลือกเลย์เอาต์"
+
+msgid "Single, 3-card, 5-card, or Celtic-style."
+msgstr "แบบ 1 ใบ, 3 ใบ, 5 ใบ หรือสไตล์เซลติก"
+
+msgid "Assign cards to each position from your real deck."
+msgstr "กำหนดไพ่ในแต่ละตำแหน่งจากสำรับที่คุณจับจริง"
+
+msgid "Compare Meanings"
+msgstr "เปรียบเทียบความหมาย"
+
+msgid "See position-based interpretation and reflect."
+msgstr "ดูการตีความตามตำแหน่งและสะท้อนผลการอ่าน"
+
+msgid "Tarot Practice Studio"
+msgstr "สตูดิโอฝึกอ่านไพ่ทาโรต์"
+
+msgid "Cards in the library"
+msgstr "ไพ่ในคลัง"
+
+msgid "Spread layouts"
+msgstr "รูปแบบการเปิดไพ่"
+
+msgid "Languages (Thai / English)"
+msgstr "ภาษา (ไทย / English)"
+
+msgid "Practice with both quick daily draws and deeper sessions with progress notes."
+msgstr "ฝึกได้ทั้งการสุ่มรายวันแบบรวดเร็ว และเซสชันวิเคราะห์ลึกพร้อมบันทึกพัฒนาการ"
+
+msgid "Why Structured Practice Matters"
+msgstr "ทำไมการฝึกแบบมีโครงสร้างจึงสำคัญ"
+
+msgid "Better tarot reading comes from contextual interpretation, not only memorizing meanings."
+msgstr "การอ่านไพ่ให้แม่นขึ้นเกิดจากการตีความตามบริบท ไม่ใช่แค่ท่องจำความหมาย"
+
+msgid "This platform guides your thinking step by step and helps you review your growth over time."
+msgstr "แพลตฟอร์มนี้ช่วยให้คิดเป็นขั้นตอนและทบทวนพัฒนาการของคุณได้ต่อเนื่อง"
+
+msgid "Daily Draw"
+msgstr "สุ่มไพ่รายวัน"
+
+msgid "Interactive daily draw"
+msgstr "สุ่มไพ่รายวันแบบอินเทอร์แอ็กทีฟ"
+
+msgid "Save interpretations and reflections"
+msgstr "บันทึกคำทำนายและการสะท้อนผล"
+
+msgid "Card Detail"
+msgstr "รายละเอียดไพ่"
+
+msgid "Explore in-depth meanings"
+msgstr "สำรวจความหมายเชิงลึก"
+
+msgid "Start Session"
+msgstr "เริ่มเซสชัน"
+
+msgid "Begin a spread practice session"
+msgstr "เริ่มฝึกอ่านไพ่ตามสเปรด"
+
+msgid "Today Focus"
+msgstr "โฟกัสวันนี้"
+
+msgid "Set a clear and specific question before drawing."
+msgstr "ตั้งคำถามให้ชัดเจนและเฉพาะเจาะจงก่อนเปิดไพ่"
+
+msgid "Write your own interpretation before pressing Reveal Meaning."
+msgstr "เขียนคำตีความของตัวเองก่อนกดเปิดความหมาย"
+
+msgid "Use card symbols as context, not only keywords."
+msgstr "ใช้สัญลักษณ์บนไพ่ประกอบบริบท ไม่พึ่งคีย์เวิร์ดอย่างเดียว"
+
+msgid "Pro Tip"
+msgstr "เคล็ดลับ"
+
+msgid "If you feel stuck, describe the card in one simple sentence first, then expand into a real-life scenario."
+msgstr "ถ้าคิดไม่ออก ลองอธิบายไพ่ด้วยประโยคสั้นๆ 1 ประโยคก่อน แล้วค่อยขยายสู่สถานการณ์จริง"
+
+msgid "This helps you see the big picture faster and avoid getting lost in tiny details."
+msgstr "วิธีนี้ช่วยให้เห็นภาพรวมได้ไวขึ้นและไม่หลงกับรายละเอียดจุกจิก"
+
+msgid "Search card name, e.g. The Fool or เดอะ ฟูล"
+msgstr "ค้นหาชื่อไพ่ เช่น The Fool หรือ เดอะ ฟูล"
+
+msgid "Search Cards"
+msgstr "ค้นหาไพ่"
+
+msgid "Search result:"
+msgstr "ผลการค้นหา:"
+
+msgid "Clear search"
+msgstr "ล้างการค้นหา"
+
+msgid "Key symbol:"
+msgstr "สัญลักษณ์เด่น:"
+
+msgid "Short interpretation:"
+msgstr "ตีความย่อ:"
+
+msgid "View full detail"
+msgstr "ดูรายละเอียดเต็ม"
+
+msgid "Question category"
+msgstr "หมวดคำถาม"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Love"
+msgstr "ความรัก"
+
+msgid "Work"
+msgstr "การงาน"
+
+msgid "Finance"
+msgstr "การเงิน"
+
+msgid "Confidence Indicator"
+msgstr "ตัวชี้วัดความมั่นใจ"
+
+msgid "Card balance"
+msgstr "สมดุลไพ่"
+
+msgid "Theme coherence"
+msgstr "ความสอดคล้องของธีม"
+
+msgid "High"
+msgstr "สูง"
+
+msgid "Medium"
+msgstr "ปานกลาง"
+
+msgid "Low"
+msgstr "ต่ำ"
+
+msgid "Not enough cards to evaluate confidence."
+msgstr "มีจำนวนไพ่ไม่เพียงพอสำหรับประเมินความมั่นใจ"
+
+msgid "Question subcategory"
+msgstr "หมวดคำถามย่อย"
+
+msgid "Clarity and direction"
+msgstr "ความชัดเจนและทิศทาง"
+
+msgid "Important decision"
+msgstr "การตัดสินใจสำคัญ"
+
+msgid "Timing and next step"
+msgstr "จังหวะเวลาและก้าวถัดไป"
+
+msgid "Single / new connection"
+msgstr "คนโสด / ความสัมพันธ์ใหม่"
+
+msgid "Talking stage / situationship"
+msgstr "ช่วงคุย / สถานะไม่ชัดเจน"
+
+msgid "Relationship / partner"
+msgstr "ความสัมพันธ์ / คู่รัก"
+
+msgid "Job change / career move"
+msgstr "เปลี่ยนงาน / ขยับสายอาชีพ"
+
+msgid "Current project / performance"
+msgstr "โปรเจกต์ปัจจุบัน / ผลงาน"
+
+msgid "Team / manager / workplace dynamic"
+msgstr "ทีม / หัวหน้า / พลวัตในที่ทำงาน"
+
+msgid "Income / earning growth"
+msgstr "รายได้ / การเพิ่มรายรับ"
+
+msgid "Saving / debt management"
+msgstr "การออม / จัดการหนี้"
+
+msgid "Investment / risk choice"
+msgstr "การลงทุน / การเลือกระดับความเสี่ยง"
+
+msgid "This subcategory does not match the selected category."
+msgstr "หมวดย่อยนี้ไม่ตรงกับหมวดหลักที่เลือก"
+
+msgid "Spread depth"
+msgstr "ความลึกของสเปรด"
+
+msgid "Confidence formula explanation"
+msgstr "คำอธิบายสูตรความมั่นใจ"
+
+msgid "Soft"
+msgstr "ผ่อน"
+
+msgid "Standard"
+msgstr "มาตรฐาน"
+
+msgid "Intense"
+msgstr "เข้ม"
+
+msgid "Confidence = weighted card balance + theme coherence + spread depth."
+msgstr "ความมั่นใจ = สมดุลไพ่แบบถ่วงน้ำหนัก + ความสอดคล้องของธีม + ความลึกของสเปรด"
+
+msgid "Weighted formula based on spread size. Small spreads are softened, large spreads are intensified."
+msgstr "สูตรถ่วงน้ำหนักตามขนาดสเปรด สเปรดเล็กจะผ่อนค่าน้ำหนัก และสเปรดใหญ่จะเพิ่มความเข้มของสัญญาณ"
+
+msgid "Previous Card"
+msgstr "ไพ่ก่อนหน้า"
+
+msgid "Next Card"
+msgstr "ไพ่ถัดไป"
+
+msgid "All Cards"
+msgstr "ไพ่ทั้งหมด"
+
+msgid "Filter"
+msgstr "ตัวกรอง"
+
+msgid "No matching card found. Try English card name or Thai pronunciation."
+msgstr "ไม่พบไพ่ที่ตรงกับคำค้นหา ลองพิมพ์ชื่อไพ่ภาษาอังกฤษหรือคำอ่านภาษาไทย"
+
+msgid "Image source: Rider-Waite-Smith deck from Wikimedia Commons via"
+msgstr "แหล่งภาพ: สำรับ Rider-Waite-Smith จาก Wikimedia Commons ผ่าน"
+
+msgid "public-domain source links"
+msgstr "ลิงก์แหล่งข้อมูลสาธารณสมบัติ"
+
+msgid "Attach photo / capture this card"
+msgstr "แนบรูป / ถ่ายภาพไพ่ใบนี้"
+
+msgid "On mobile, this can open your camera directly."
+msgstr "บนมือถือสามารถเปิดกล้องได้ทันที"
+
+msgid "Card preview"
+msgstr "ตัวอย่างไพ่"
+
+msgid "Uploaded card photo"
+msgstr "ภาพไพ่ที่อัปโหลด"
+
+msgid "Recheck before saving"
+msgstr "ตรวจซ้ำก่อนบันทึก"
+
+msgid "Selected card"
+msgstr "ไพ่ที่เลือก"
+
+msgid "Selected card reference"
+msgstr "ภาพอ้างอิงไพ่ที่เลือก"
+
+msgid "Attached photo"
+msgstr "ภาพที่แนบ"
+
+msgid "Uploaded card for recheck"
+msgstr "ภาพไพ่ที่แนบเพื่อตรวจซ้ำ"
+
+msgid "I confirm this photo matches the selected card for this position."
+msgstr "ฉันยืนยันว่าภาพนี้ตรงกับไพ่ที่เลือกสำหรับตำแหน่งนี้"
+
+msgid "Please confirm the recheck image for position"
+msgstr "กรุณายืนยันภาพตรวจซ้ำสำหรับตำแหน่งที่"
+
+msgid "Attached user photo"
+msgstr "ภาพที่ผู้ใช้แนบ"
+
+msgid "Uploaded card evidence"
+msgstr "ภาพหลักฐานไพ่ที่อัปโหลด"
+
+msgid "Tarot deck"
+msgstr "สำรับไพ่ทาโรต์"
+
+msgid "Draw card"
+msgstr "จั่วไพ่"
+
+msgid "Daily card"
+msgstr "ไพ่ประจำวัน"
+
+msgid "Card Symbols"
+msgstr "สัญลักษณ์หน้าไพ่"
+
+msgid "Core Card Meaning"
+msgstr "ความหมายหลักของไพ่"
+
+msgid "General Situation"
+msgstr "สถานการณ์ทั่วไป"
+
+msgid "Personality Traits"
+msgstr "ลักษณะนิสัย"
+
+msgid "Education"
+msgstr "การเรียน"
+
+msgid "Career"
+msgstr "การงาน"
+
+msgid "Finance"
+msgstr "การเงิน"
+
+msgid "Love for Singles"
+msgstr "ความรักสำหรับคนโสด"
+
+msgid "Love in Relationships"
+msgstr "ความรักสำหรับคนมีแฟน/ความสัมพันธ์"
+
+msgid "Interpretation Summary"
+msgstr "สรุปภาพรวมการตีความ"
+
+msgid "Back to Card Library"
+msgstr "กลับไปคลังไพ่"
+
+msgid "Major Arcana"
+msgstr "อาร์คานาใหญ่"
+
+msgid "Minor Arcana"
+msgstr "อาร์คานาเล็ก"
+
+msgid "No Suit"
+msgstr "ไม่มีธาตุ"
+
+msgid "Cups"
+msgstr "ถ้วย"
+
+msgid "Pentacles"
+msgstr "เหรียญ"
+
+msgid "Swords"
+msgstr "ดาบ"
+
+msgid "Wands"
+msgstr "ไม้เท้า"
+
+msgid "Comma-separated keywords"
+msgstr "คีย์เวิร์ดคั่นด้วยเครื่องหมายจุลภาค"
+
+msgid "Comma-separated Thai keywords"
+msgstr "คีย์เวิร์ดภาษาไทยคั่นด้วยเครื่องหมายจุลภาค"
+
+msgid "1 Card"
+msgstr "สเปรด 1 ใบ"
+
+msgid "Single-card draw for focused guidance."
+msgstr "การจับไพ่ 1 ใบเพื่อรับแนวทางแบบเฉพาะจุด"
+
+msgid "Current Energy"
+msgstr "พลังงานปัจจุบัน"
+
+msgid "What is most relevant right now."
+msgstr "สิ่งที่เกี่ยวข้องมากที่สุดในตอนนี้"
+
+msgid "3 Card Spread"
+msgstr "สเปรด 3 ใบ"
+
+msgid "Classic past-present-future timeline."
+msgstr "ไทม์ไลน์คลาสสิก อดีต-ปัจจุบัน-อนาคต"
+
+msgid "Past"
+msgstr "อดีต"
+
+msgid "Influence from the recent past."
+msgstr "อิทธิพลจากช่วงอดีตที่ผ่านมา"
+
+msgid "Present"
+msgstr "ปัจจุบัน"
+
+msgid "Current situation and energy."
+msgstr "สถานการณ์และพลังงานปัจจุบัน"
+
+msgid "Future"
+msgstr "อนาคต"
+
+msgid "Likely direction based on current momentum."
+msgstr "ทิศทางที่มีแนวโน้มเกิดขึ้นจากแรงส่งปัจจุบัน"
+
+msgid "5 Card Spread"
+msgstr "สเปรด 5 ใบ"
+
+msgid "Situation, challenge, advice, external influence, outcome."
+msgstr "สถานการณ์ อุปสรรค คำแนะนำ อิทธิพลภายนอก และผลลัพธ์"
+
+msgid "Situation"
+msgstr "สถานการณ์"
+
+msgid "Core situation or context."
+msgstr "แก่นของสถานการณ์หรือบริบทหลัก"
+
+msgid "Challenge"
+msgstr "ความท้าทาย"
+
+msgid "Main obstacle to navigate."
+msgstr "อุปสรรคหลักที่ต้องจัดการ"
+
+msgid "General User"
+msgstr "ผู้ใช้ทั่วไป"
+
+msgid "Training User"
+msgstr "ผู้ใช้สายฝึก"
+
+msgid "Use mode"
+msgstr "โหมดการใช้งาน"
+
+msgid "Choose a username"
+msgstr "ตั้งชื่อผู้ใช้"
+
+msgid "Email (optional)"
+msgstr "อีเมล (ไม่บังคับ)"
+
+msgid "Create password"
+msgstr "ตั้งรหัสผ่าน"
+
+msgid "Confirm password"
+msgstr "ยืนยันรหัสผ่าน"
+
+msgid "Welcome"
+msgstr "ยินดีต้อนรับ"
+
+msgid "Create your Tarot space"
+msgstr "สร้างพื้นที่ทาโรต์ของคุณ"
+
+msgid "Pick the mode that matches how you want to use this website."
+msgstr "เลือกโหมดที่ตรงกับวิธีใช้งานเว็บไซต์ของคุณ"
+
+msgid "Daily Card, Self Reading, and Card Library."
+msgstr "ไพ่ประจำวัน, Self Reading และคลังไพ่"
+
+msgid "Unlock Quiz, Journal, and structured spread practice."
+msgstr "ปลดล็อก Quiz, Journal และการฝึกอ่านสเปรดแบบเป็นระบบ"
+
+msgid "Start in General mode and switch anytime in Profile."
+msgstr "เริ่มด้วยโหมดผู้ใช้ทั่วไป และสลับโหมดได้ทุกเมื่อในหน้าโปรไฟล์"
+
+msgid "General = user-friendly guidance, Training = advanced practice tools."
+msgstr "General = ใช้งานง่ายเพื่อรับคำแนะนำ, Training = เครื่องมือฝึกขั้นสูง"
+
+msgid "Already have an account?"
+msgstr "มีบัญชีอยู่แล้วใช่ไหม?"
+
+msgid "This feature is for Training Mode. Switch your account mode in Profile to use it."
+msgstr "ฟีเจอร์นี้สำหรับโหมดฝึก (Training Mode) เท่านั้น กรุณาสลับโหมดบัญชีในหน้าโปรไฟล์ก่อนใช้งาน"
+
+msgid "Simple tarot guidance for everyday life."
+msgstr "คำแนะนำไพ่ทาโรต์แบบง่ายๆ สำหรับทุกวัน"
+
+msgid "Get quick daily guidance, explore card meanings, and do self-readings without training workflow complexity."
+msgstr "รับคำแนะนำรายวันแบบรวดเร็ว สำรวจความหมายไพ่ และทำ self-reading ได้ทันทีโดยไม่ซับซ้อนแบบโหมดฝึก"
+
+msgid "Daily card ritual"
+msgstr "พิธีไพ่ประจำวัน"
+
+msgid "Self-reading spread options"
+msgstr "ตัวเลือกสเปรดสำหรับอ่านเอง"
+
+msgid "Cards to explore"
+msgstr "ไพ่ให้สำรวจ"
+
+msgid "Designed for everyday users who want insight fast and easy."
+msgstr "ออกแบบสำหรับผู้ใช้ทั่วไปที่อยากได้อินไซต์ไวและใช้งานง่าย"
+
+msgid "1. Draw Daily"
+msgstr "1. เปิดไพ่รายวัน"
+
+msgid "Pick one card in seconds and receive a short practical message for today."
+msgstr "เลือกไพ่ 1 ใบในไม่กี่วินาที แล้วรับข้อความสั้นๆ ที่ใช้ได้จริงสำหรับวันนี้"
+
+msgid "2. Read Yourself"
+msgstr "2. อ่านให้ตัวเอง"
+
+msgid "Use guided self-reading spreads without needing to submit training notes."
+msgstr "ใช้สเปรด self-reading แบบมีแนวทาง โดยไม่ต้องส่งบันทึกฝึก"
+
+msgid "3. Learn Meanings"
+msgstr "3. เรียนรู้ความหมาย"
+
+msgid "Browse card details whenever you want extra context or deeper understanding."
+msgstr "เปิดดูรายละเอียดไพ่ได้ทุกเมื่อที่ต้องการบริบทเพิ่มเติมหรือความเข้าใจเชิงลึก"
+
+msgid "Want advanced practice tools?"
+msgstr "อยากได้เครื่องมือฝึกขั้นสูงไหม?"
+
+msgid "Switch to Training mode to unlock Quiz, Journal Insights, and structured reading workflows."
+msgstr "สลับเป็นโหมด Training เพื่อปลดล็อก Quiz, Journal Insights และขั้นตอนฝึกอ่านแบบเป็นระบบ"
+
+msgid "Switch to Training Mode"
+msgstr "สลับเป็นโหมด Training"
+
+msgid "Advice"
+msgstr "คำแนะนำ"
+
+msgid "Recommended perspective or action."
+msgstr "มุมมองหรือการกระทำที่แนะนำ"
+
+msgid "External Influence"
+msgstr "อิทธิพลภายนอก"
+
+msgid "Outside factors shaping events."
+msgstr "ปัจจัยภายนอกที่กำลังกำหนดทิศทางเหตุการณ์"
+
+msgid "Outcome"
+msgstr "ผลลัพธ์"
+
+msgid "Likely result if current path continues."
+msgstr "ผลที่มีแนวโน้มเกิดขึ้นหากยังเดินตามแนวทางเดิม"
+
+msgid "10 Card Celtic Cross"
+msgstr "สเปรดเซลติกครอส 10 ใบ"
+
+msgid "Deep multi-layer reading with internal and external dynamics."
+msgstr "การอ่านเชิงลึกหลายชั้น ครอบคลุมพลวัตภายในและภายนอก"
+
+msgid "Current state of the matter."
+msgstr "สภาพปัจจุบันของเรื่องนี้"
+
+msgid "Crossing issue or immediate obstacle."
+msgstr "ประเด็นที่ขวางทางหรืออุปสรรคเร่งด่วน"
+
+msgid "Distant Past"
+msgstr "อดีตไกล"
+
+msgid "Old foundations behind the situation."
+msgstr "รากฐานเก่าที่อยู่เบื้องหลังสถานการณ์"
+
+msgid "Recent Past"
+msgstr "อดีตใกล้"
+
+msgid "Recent events that led here."
+msgstr "เหตุการณ์ล่าสุดที่พามาถึงจุดนี้"
+
+msgid "Possible Outcome"
+msgstr "ผลลัพธ์ที่เป็นไปได้"
+
+msgid "Near-term trajectory."
+msgstr "แนวโน้มระยะใกล้"
+
+msgid "Near Future"
+msgstr "อนาคตอันใกล้"
+
+msgid "Immediate next phase."
+msgstr "ช่วงถัดไปที่จะเกิดขึ้นทันที"
+
+msgid "Self"
+msgstr "ตัวคุณ"
+
+msgid "Your attitude and internal stance."
+msgstr "ทัศนคติและจุดยืนภายในของคุณ"
+
+msgid "Environment"
+msgstr "สภาพแวดล้อม"
+
+msgid "People or conditions around you."
+msgstr "ผู้คนหรือเงื่อนไขรอบตัวคุณ"
+
+msgid "Hopes/Fears"
+msgstr "ความหวัง/ความกลัว"
+
+msgid "Emotional tension around the issue."
+msgstr "แรงตึงทางอารมณ์ที่รายล้อมประเด็นนี้"
+
+msgid "Final Outcome"
+msgstr "ผลลัพธ์สุดท้าย"
+
+msgid "Longer-term likely result."
+msgstr "ผลลัพธ์ที่มีแนวโน้มในระยะยาว"
+
+msgid "Tarot Archive"
+msgstr "คลังความรู้ทาโรต์"
+
+msgid "Explore card meanings, compare symbols, and jump into full interpretation pages."
+msgstr "สำรวจความหมายไพ่ เปรียบเทียบสัญลักษณ์ และเปิดหน้าตีความแบบเต็มได้ทันที"
+
+msgid "Includes Major and Minor Arcana"
+msgstr "ครอบคลุมทั้งอาร์คานาใหญ่และอาร์คานาเล็ก"
+
+msgid "Search by English card name or Thai pronunciation."
+msgstr "ค้นหาด้วยชื่อไพ่ภาษาอังกฤษหรือคำอ่านภาษาไทย"
+
+msgid "Arcana"
+msgstr "อาร์คานา"
+
+msgid "Symbol"
+msgstr "สัญลักษณ์"
+
+msgid "Open detail"
+msgstr "เปิดรายละเอียด"
+
+msgid "No card matched your search."
+msgstr "ไม่พบไพ่ที่ตรงกับคำค้นหา"
+
+msgid "Try another keyword such as The Sun, Queen of Cups, or Thai pronunciation."
+msgstr "ลองคำค้นอื่น เช่น The Sun, Queen of Cups หรือคำอ่านภาษาไทย"
+
+msgid "Tarot image credits:"
+msgstr "เครดิตภาพไพ่ทาโรต์:"
+
+msgid "Self Reading"
+msgstr "ดูดวงด้วยตัวเอง"
+
+msgid "Choose a spread, then draw cards from the deck for your personal reading."
+msgstr "เลือกสเปรด แล้วจั่วไพ่จากกองเพื่ออ่านดวงของคุณเอง"
+
+msgid "Spread"
+msgstr "สเปรด"
+
+msgid "Overall reading theme:"
+msgstr "ธีมภาพรวมของการอ่านครั้งนี้:"
+
+msgid "Use these cards as reflection points for your current question."
+msgstr "ใช้ไพ่ชุดนี้เป็นจุดสะท้อนเพื่อทบทวนคำถามปัจจุบันของคุณ"
+
+msgid "Spread complete. Review your cards below."
+msgstr "เปิดครบตามสเปรดแล้ว ดูผลไพ่ของคุณด้านล่างได้เลย"
+
+msgid "Your Spread Result"
+msgstr "ผลลัพธ์สเปรดของคุณ"
+
+msgid "Summary"
+msgstr "สรุป"
+
+msgid "No cards or spreads found. Run"
+msgstr "ไม่พบข้อมูลไพ่หรือสเปรด กรุณารัน"
+
+msgid "and"
+msgstr "และ"
+
+msgid "Profile updated successfully."
+msgstr "อัปเดตโปรไฟล์เรียบร้อยแล้ว"
+
+msgid "My Account"
+msgstr "บัญชีของฉัน"
+
+msgid "Manage your personal details and keep your account information up to date."
+msgstr "จัดการข้อมูลส่วนตัวและอัปเดตข้อมูลบัญชีให้เป็นปัจจุบัน"
+
+msgid "Account Overview"
+msgstr "ภาพรวมบัญชี"
+
+msgid "Display Name"
+msgstr "ชื่อที่แสดง"
+
+msgid "Member Since"
+msgstr "สมาชิกตั้งแต่"
+
+msgid "Edit Personal Information"
+msgstr "แก้ไขข้อมูลส่วนตัว"
+
+msgid "First name"
+msgstr "ชื่อ"
+
+msgid "Last name"
+msgstr "นามสกุล"
+
+msgid "Save changes"
+msgstr "บันทึกการเปลี่ยนแปลง"
+
+msgid "Profile image"
+msgstr "รูปโปรไฟล์"
+
+msgid "This email is already used by another account."
+msgstr "อีเมลนี้ถูกใช้งานโดยบัญชีอื่นแล้ว"
+
+msgid "Switch to Thai"
+msgstr "สลับเป็นภาษาไทย"
+
+msgid "Switch to English"
+msgstr "สลับเป็นภาษาอังกฤษ"
+
+msgid "Spread"
+msgstr "สเปรด"
+
+msgid "Cards Drawn"
+msgstr "จำนวนไพ่ที่เปิด"
+
+msgid "Drawn At"
+msgstr "เวลาเปิดไพ่"
+
+msgid "Card by Card Insight"
+msgstr "วิเคราะห์ทีละใบ"
+
+msgid "Your card evidence"
+msgstr "ภาพไพ่ที่คุณแนบ"

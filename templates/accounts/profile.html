@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<section class="profile-hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <span class="profile-eyebrow">{% trans "My Account" %}</span>
+      <h2 class="mb-1">{% trans "Profile" %}</h2>
+      <p class="mb-0 text-muted">{% trans "Manage your personal details and keep your account information up to date." %}</p>
+    </div>
+    <div class="profile-badge-wrap">
+      <span class="badge rounded-pill text-bg-dark px-3 py-2">@{{ user.username }}</span>
+    </div>
+  </div>
+</section>
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 h-100">
+      <div class="card-body p-4">
+        <div class="profile-avatar-wrap mb-3">
+          {% if profile.avatar %}
+            <img src="{{ profile.avatar.url }}" alt="{% trans 'Profile image' %}" class="profile-avatar-image" loading="lazy">
+          {% else %}
+            <div class="profile-avatar-placeholder">{{ user.username|slice:":1"|upper }}</div>
+          {% endif %}
+        </div>
+
+        <h5 class="mb-3">{% trans "Account Overview" %}</h5>
+        <div class="profile-overview-item">
+          <span class="profile-overview-label">{% trans "Username" %}</span>
+          <strong>{{ user.username }}</strong>
+        </div>
+        <div class="profile-overview-item">
+          <span class="profile-overview-label">{% trans "Display Name" %}</span>
+          <strong>{{ user.get_full_name|default:'-' }}</strong>
+        </div>
+        <div class="profile-overview-item">
+          <span class="profile-overview-label">{% trans "Email" %}</span>
+          <strong>{{ user.email|default:'-' }}</strong>
+        </div>
+        <div class="profile-overview-item mb-0">
+          <span class="profile-overview-label">{% trans "Mode" %}</span>
+          <strong>{{ profile.get_usage_mode_display|default:'General User' }}</strong>
+        </div>
+        <div class="profile-overview-item mb-0">
+          <span class="profile-overview-label">{% trans "Member Since" %}</span>
+          <strong>{{ user.date_joined|date:'d M Y' }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <form method="post" enctype="multipart/form-data" class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h5 class="mb-3">{% trans "Edit Personal Information" %}</h5>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="profile-error-box mb-3">
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label" for="id_avatar">{% trans "Profile image" %}</label>
+            {{ form.avatar }}
+            {% if form.avatar.errors %}
+              <div class="profile-field-error">{{ form.avatar.errors|striptags }}</div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="id_first_name">{% trans "First name" %}</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}
+              <div class="profile-field-error">{{ form.first_name.errors|striptags }}</div>
+            {% endif %}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="id_last_name">{% trans "Last name" %}</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}
+              <div class="profile-field-error">{{ form.last_name.errors|striptags }}</div>
+            {% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="id_email">{% trans "Email" %}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+              <div class="profile-field-error">{{ form.email.errors|striptags }}</div>
+            {% endif %}
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="id_usage_mode">{% trans "Use mode" %}</label>
+            {{ form.usage_mode }}
+            <div class="form-text">{% trans "General User focuses on daily guidance. Training User unlocks journal, quiz, and training workflows." %}</div>
+            {% if form.usage_mode.errors %}
+              <div class="profile-field-error">{{ form.usage_mode.errors|striptags }}</div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn btn-warning" type="submit">{% trans "Save changes" %}</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

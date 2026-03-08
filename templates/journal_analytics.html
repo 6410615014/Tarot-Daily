@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h2 class="mb-1">{% trans "Journal Insights" %}</h2>
+    <p class="text-muted mb-0">{% trans "Track your reading rhythm, themes, and learning patterns over time." %}</p>
+  </div>
+  <a class="btn btn-outline-dark" href="{% url 'journal' %}">{% trans "Back to Journal" %}</a>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Total Journal Entries" %}</h6>
+        <p class="h3 mb-0">{{ total_entries }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Cards Logged" %}</h6>
+        <p class="h3 mb-0">{{ total_cards }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Upright Ratio" %}</h6>
+        <p class="h3 mb-0">{{ upright_ratio }}%</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Current Streak" %}</h6>
+        <p class="h3 mb-0">{{ current_streak }} {% trans "days" %}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Entries (Last 7 Days)" %}</h6>
+        <p class="h3 mb-0">{{ entries_last_7_days }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h6 class="text-muted mb-1">{% trans "Entries (Last 30 Days)" %}</h6>
+        <p class="h3 mb-0">{{ entries_last_30_days }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="mb-0">{% trans "14-Day Activity" %}</h5>
+          <small class="text-muted">{% trans "Peak" %}: {{ peak_day }}</small>
+        </div>
+        <div class="insight-bars" role="img" aria-label="14-day journal activity">
+          {% for day in last_14_days %}
+            <div class="insight-bar-wrap">
+              <div class="insight-bar" style="height: {{ day.height }}%;" title="{{ day.label }}: {{ day.count }}"></div>
+              <small class="insight-bar-label">{{ day.label }}</small>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h5>{% trans "Pattern Highlights" %}</h5>
+        <p class="mb-2"><strong>{% trans "Top Category" %}:</strong> {{ top_category }}</p>
+        <p class="mb-2"><strong>{% trans "Top Suit" %}:</strong> {{ top_suit }}</p>
+        <p class="small text-muted mb-0">{{ insight }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h5>{% trans "Top Categories" %}</h5>
+        <ul class="mb-0">
+          {% for item in category_counts %}
+            <li>{{ item.label }}: {{ item.total }}</li>
+          {% empty %}
+            <li>{% trans "No data yet." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h5>{% trans "Top Subcategories" %}</h5>
+        <ul class="mb-0">
+          {% for item in subcategory_counts %}
+            <li>{{ item.label }}: {{ item.total }}</li>
+          {% empty %}
+            <li>{% trans "No data yet." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h5>{% trans "Suit Distribution" %}</h5>
+        <ul class="mb-0">
+          {% for item in suit_counts %}
+            <li>{{ item.card__suit|title }}: {{ item.total }}</li>
+          {% empty %}
+            <li>{% trans "No data yet." %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

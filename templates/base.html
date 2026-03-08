@@ -1,0 +1,98 @@
+{% load static i18n %}
+<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "Tarot Training Platform" %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="bg-grain"></div>
+  <nav class="navbar navbar-expand-lg tarot-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand-logo-link" href="{% url 'home' %}">
+        <img src="{% static 'img/tarot-daily-logo.svg' %}" alt="Tarot Daily" class="brand-logo" width="28" height="28">
+        <span>Tarot Daily</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'card_library' %}">{% trans "Card Library" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'daily_card' %}">{% trans "Daily Card" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'self_reading' %}">{% trans "Self Reading" %}</a></li>
+          {% if user.is_authenticated and is_training_user %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'select_spread' %}">{% trans "Start Reading" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'journal' %}">{% trans "Journal" %}</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'quiz_mode' %}">{% trans "Quiz Mode" %}</a></li>
+          {% endif %}
+          <li class="nav-item">
+            <form action="{% url 'set_language' %}" method="post" class="d-flex align-items-center lang-switch-form">
+              {% csrf_token %}
+              {% get_current_language as CURRENT_LANG %}
+              <input name="next" type="hidden" value="{{ request.get_full_path }}">
+              <div class="lang-switch-shell" role="group" aria-label="{% trans 'Language' %}">
+                <button type="submit" name="language" value="th" class="lang-switch-btn {% if CURRENT_LANG == 'th' %}active{% endif %}" title="{% trans 'Switch to Thai' %}" aria-label="{% trans 'Switch to Thai' %}">
+                  TH
+                </button>
+                <button type="submit" name="language" value="en" class="lang-switch-btn {% if CURRENT_LANG == 'en' %}active{% endif %}" title="{% trans 'Switch to English' %}" aria-label="{% trans 'Switch to English' %}">
+                  En
+                </button>
+              </div>
+            </form>
+          </li>
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link nav-profile-link" href="{% url 'profile' %}">
+                {% if nav_avatar_url %}
+                  <img src="{{ nav_avatar_url }}" alt="{% trans 'Profile image' %}" class="nav-avatar" loading="lazy">
+                {% else %}
+                  <span class="nav-avatar nav-avatar-fallback">{{ nav_avatar_initial }}</span>
+                {% endif %}
+                <span>{{ user.username }}</span>
+                {% if user_usage_label %}
+                  <span class="badge rounded-pill text-bg-secondary">{{ user_usage_label }}</span>
+                {% endif %}
+              </a>
+            </li>
+            <li class="nav-item">
+              <form method="post" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light btn-sm">{% trans "Logout" %}</button>
+              </form>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="btn btn-light btn-sm" href="{% url 'login' %}">{% trans "Login" %}</a></li>
+            <li class="nav-item"><a class="btn btn-warning btn-sm" href="{% url 'register' %}">{% trans "Register" %}</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-4 position-relative">
+    <div class="container">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

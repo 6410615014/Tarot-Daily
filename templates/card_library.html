@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<section class="library-hero rounded-4 p-4 p-md-5 mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-lg-8">
+      <span class="library-eyebrow">{% trans "Tarot Archive" %}</span>
+      <h2 class="mb-2">{% trans "Card Library" %}</h2>
+      <p class="mb-0 library-subtitle">
+        {% trans "Explore card meanings, compare symbols, and jump into full interpretation pages." %}
+      </p>
+    </div>
+    <div class="col-lg-4">
+      <div class="library-meta-card">
+        <p class="mb-1"><strong>78</strong> {% trans "Cards" %}</p>
+        <p class="mb-0 small text-muted">{% trans "Includes Major and Minor Arcana" %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<form method="get" class="card border-0 shadow-sm mb-4 library-search-wrap">
+  <div class="card-body p-3 p-md-4">
+    <div class="library-filter-row mb-3">
+      {% for option in filter_options %}
+        <a href="{% if option.url %}{{ option.url }}{% else %}{% url 'card_library' %}{% endif %}" class="library-filter-pill {% if option.is_active %}active{% endif %}">
+          {{ option.label }} <span class="library-filter-count">({{ option.count }})</span>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-2 align-items-center">
+      <div class="col-md-9">
+        <input
+          type="text"
+          name="q"
+          value="{{ query }}"
+          class="form-control form-control-lg"
+          placeholder="{% trans 'Search card name, e.g. The Fool or เดอะ ฟูล' %}"
+        >
+        {% for filter_key in active_filters %}
+          <input type="hidden" name="filter" value="{{ filter_key }}">
+        {% endfor %}
+      </div>
+      <div class="col-md-3 d-grid">
+        <button type="submit" class="btn btn-dark btn-lg">{% trans "Search Cards" %}</button>
+      </div>
+    </div>
+    <div class="library-search-note small mt-2">{% trans "Search by English card name or Thai pronunciation." %}</div>
+    {% if query or has_active_filter %}
+      <div class="mt-2 small text-muted">
+        {% if query %}{% trans "Search result:" %} "{{ query }}"{% endif %}
+        {% if has_active_filter %}
+          <span class="ms-1">| {% trans "Filter" %}: <strong>{{ active_filter_label }}</strong></span>
+        {% endif %}
+        <a class="ms-2" href="{% url 'card_library' %}">{% trans "Clear search" %}</a>
+      </div>
+    {% endif %}
+  </div>
+</form>
+
+<div class="row g-4">
+  {% for entry in entries %}
+  {% with card=entry.card detail=entry.detail %}
+  <div class="col-md-6 col-lg-4">
+    <article class="card library-card h-100 shadow-sm border-0 rounded-4">
+      <a href="{% url 'card_detail' card.id %}" class="text-decoration-none text-reset library-link">
+      {% if card.display_image_url %}
+        <img src="{{ card.display_image_url }}" class="card-img-top reading-card-image library-image" alt="{{ card.name }}" loading="lazy">
+      {% endif %}
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between gap-2 align-items-start mb-2">
+          <h5 class="mb-0">{{ card.name }}</h5>
+          <span class="library-tag">{{ card.number }}</span>
+        </div>
+        {% if card.thai_pronunciation %}
+          <p class="thai-reading">{{ card.thai_pronunciation }}</p>
+        {% endif %}
+        <p class="small text-muted mb-3">{% trans "Arcana" %}: {{ card.get_arcana_type_display }} {% if card.suit %}| {{ card.get_suit_display }}{% endif %}</p>
+        <p class="small mb-2">
+          <strong>{% trans "Keywords" %}:</strong>
+          {{ detail.full_keywords }}
+        </p>
+        <p class="small mb-2"><strong>{% trans "Symbol" %}:</strong> {{ detail.symbolism.0 }}</p>
+        <p class="small mb-3"><strong>{% trans "Short interpretation:" %}</strong> {{ detail.core_meaning|truncatechars:170 }}</p>
+        <p class="small mb-2">
+          <strong>{% trans "Upright" %}:</strong>
+          {% if LANGUAGE_CODE == 'th' and card.meaning_upright_th %}{{ card.meaning_upright_th }}{% else %}{{ card.meaning_upright }}{% endif %}
+        </p>
+        <p class="small mb-0">
+          <strong>{% trans "Reversed" %}:</strong>
+          {% if LANGUAGE_CODE == 'th' and card.meaning_reversed_th %}{{ card.meaning_reversed_th }}{% else %}{{ card.meaning_reversed }}{% endif %}
+        </p>
+        <div class="mt-3 d-flex justify-content-end">
+          <span class="btn btn-sm btn-outline-dark">{% trans "Open detail" %}</span>
+        </div>
+      </div>
+      </a>
+    </article>
+  </div>
+  {% endwith %}
+  {% empty %}
+  {% if query or has_active_filter %}
+    <div class="col-12">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+          <h5 class="mb-2">{% trans "No card matched your search." %}</h5>
+          <p class="mb-0 text-muted">{% trans "Try another keyword such as The Sun, Queen of Cups, or Thai pronunciation." %}</p>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="col-12">
+      <p>{% trans "No cards available. Run" %} <code>python manage.py seed_cards</code>.</p>
+    </div>
+  {% endif %}
+  {% endfor %}
+</div>
+
+<p class="small text-muted mt-4 mb-0">
+  {% trans "Tarot image credits:" %} {% trans "Image source: Rider-Waite-Smith deck from Wikimedia Commons via" %} <code>Special:FilePath</code> ({% trans "public-domain source links" %}).
+</p>
+{% endblock %}

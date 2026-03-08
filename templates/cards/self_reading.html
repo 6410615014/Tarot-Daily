@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% get_current_language as LANGUAGE_CODE %}
+<h2 class="mb-2">{% trans "Self Reading" %}</h2>
+<p class="text-muted mb-4">{% trans "Choose a spread, then draw cards from the deck for your personal reading." %}</p>
+
+{% if cards and spreads %}
+<section class="self-reading-stage card border-0 shadow-sm p-3 p-md-4 mb-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <label for="selfSpreadSelect" class="small fw-semibold mb-0">{% trans "Spread" %}</label>
+      <select id="selfSpreadSelect" class="form-select form-select-sm">
+        {% for spread in spreads %}
+          <option value="{{ spread.id }}">{% trans spread.name %} ({{ spread.number_of_cards }} {% trans "cards" %})</option>
+        {% endfor %}
+      </select>
+      <span id="selfPickProgress" class="badge text-bg-dark">0 / 0</span>
+    </div>
+    <div class="d-flex gap-2">
+      <button id="selfShuffleBtn" class="btn btn-sm btn-outline-dark" type="button">{% trans "Shuffle" %}</button>
+      <button id="selfResetBtn" class="btn btn-sm btn-outline-dark" type="button">{% trans "Reset" %}</button>
+    </div>
+  </div>
+
+  <div id="selfReadingHint" class="self-reading-hint mb-3"></div>
+
+  <div
+    id="selfDeck"
+    class="daily-semicircle-deck"
+    aria-label="{% trans 'Tarot deck' %}"
+    data-draw-label-prefix="{% trans 'Draw card' %}"
+    data-detail-pattern="{% url 'card_detail' 999999 %}"
+    data-orientation-up="{% trans 'Upright' %}"
+    data-orientation-rev="{% trans 'Reversed' %}"
+    data-summary-prefix="{% trans 'Overall reading theme:' %}"
+    data-summary-suffix="{% trans 'Use these cards as reflection points for your current question.' %}"
+    data-finish-message="{% trans 'Spread complete. Review your cards below.' %}"
+    data-open-detail-label="{% trans 'Open detail' %}"
+  ></div>
+</section>
+
+<section id="selfPickedSection" class="card border-0 shadow-sm p-3 p-md-4 d-none">
+  <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+    <h4 class="mb-0">{% trans "Your Spread Result" %}</h4>
+    <span id="selfPickedCount" class="small text-muted"></span>
+  </div>
+  <div id="selfPickedGrid" class="row g-3"></div>
+  <div class="card border-0 mt-3 self-summary-card">
+    <div class="card-body">
+      <h5 class="mb-2">{% trans "Summary" %}</h5>
+      <p id="selfSummaryText" class="mb-0"></p>
+    </div>
+  </div>
+</section>
+
+<div id="selfSpreadPool" class="d-none">
+  {% for spread in spreads %}
+    <div data-id="{{ spread.id }}" data-name="{% trans spread.name %}" data-count="{{ spread.number_of_cards }}" data-description="{% trans spread.description %}">
+      {% for position in spread.positions.all %}
+        <span data-position-name="{% trans position.position_name %}" data-position-description="{% trans position.description %}"></span>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>
+
+<div id="selfCardPool" class="d-none">
+  {% for card in cards %}
+    <div
+      data-id="{{ card.id }}"
+      data-name="{{ card.name|escape }}"
+      data-thai="{{ card.thai_pronunciation|default:''|escape }}"
+      data-image="{{ card.display_image_url|escape }}"
+      data-keywords="{% if LANGUAGE_CODE == 'th' and card.keywords_th %}{{ card.keywords_th|escape }}{% else %}{{ card.keywords|escape }}{% endif %}"
+      data-meaning-up="{% if LANGUAGE_CODE == 'th' and card.meaning_upright_th %}{{ card.meaning_upright_th|escape }}{% else %}{{ card.meaning_upright|escape }}{% endif %}"
+      data-meaning-rev="{% if LANGUAGE_CODE == 'th' and card.meaning_reversed_th %}{{ card.meaning_reversed_th|escape }}{% else %}{{ card.meaning_reversed|escape }}{% endif %}"
+    ></div>
+  {% endfor %}
+</div>
+{% else %}
+<p>{% trans "No cards or spreads found. Run" %} <code>python manage.py seed_spreads</code> {% trans "and" %} <code>python manage.py seed_cards</code>.</p>
+{% endif %}
+{% endblock %}

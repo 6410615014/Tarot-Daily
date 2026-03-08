@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="row justify-content-center align-items-stretch g-3">
+  <div class="col-lg-4 d-none d-lg-block">
+    <aside class="login-hero-panel h-100 rounded-4 p-4">
+      <p class="register-eyebrow mb-2">{% trans "Welcome" %}</p>
+      <h4 class="mb-2">Tarot Daily</h4>
+      <p class="text-muted small mb-4">{% trans "A Tarot Reading Assistant to help beginners practice interpretation with structure, reflection, and feedback." %}</p>
+
+      <div class="register-mode-card mb-2">
+        <h6 class="mb-1">{% trans "Daily Card" %}</h6>
+        <p class="small mb-0 text-muted">{% trans "Interactive daily draw" %}</p>
+      </div>
+      <div class="register-mode-card">
+        <h6 class="mb-1">{% trans "Card Library" %}</h6>
+        <p class="small mb-0 text-muted">{% trans "Explore in-depth meanings" %}</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="col-md-8 col-lg-6">
+    <div class="card border-0 shadow-sm rounded-4 login-form-card">
+      <div class="card-body p-4 p-md-5">
+        <h3 class="mb-1">{% trans "Login" %}</h3>
+        <p class="text-muted small mb-4">{% trans "Sign in" %} Tarot Daily</p>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger py-2">
+            {% for error in form.non_field_errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            {{ form.password }}
+            {% for error in form.password.errors %}
+              <div class="text-danger small mt-1">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <button class="btn btn-dark w-100 mt-3" type="submit">{% trans "Sign in" %}</button>
+        </form>
+
+        <p class="small mt-3 mb-0">{% trans "No account?" %} <a href="{% url 'register' %}">{% trans "Create one" %}</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

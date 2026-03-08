@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <h2 class="mb-0">{% trans "Tarot Journal" %}</h2>
+  <a class="btn btn-outline-dark" href="{% url 'journal_analytics' %}">{% trans "View Analytics" %}</a>
+</div>
+
+<div class="row g-3">
+  {% for entry in entries %}
+  <div class="col-lg-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <h5>{{ entry.reading.question }}</h5>
+        <p class="small text-muted mb-2">{% trans entry.reading.spread.name %} | {{ entry.created_at|date:'d M Y H:i' }}</p>
+        <p class="mb-2"><strong>{% trans "Your Interpretation" %}</strong><br>{{ entry.user_interpretation }}</p>
+        <p class="mb-2"><strong>{% trans "Reflection" %}</strong><br>{{ entry.reflection|default:'-' }}</p>
+        <a class="btn btn-sm btn-outline-dark" href="{% url 'reading_result' entry.reading.id %}">{% trans "View Reading Result" %}</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card border-0 shadow-sm rounded-4">
+      <div class="card-body p-4">
+        <h5 class="mb-2">{% trans "No journal entries yet. Start a reading to build your practice history." %}</h5>
+        <a class="btn btn-warning" href="{% url 'select_spread' %}">{% trans "Start Reading" %}</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<nav class="mt-4" aria-label="Journal pagination">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">&laquo;</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+    {% endif %}
+
+    <li class="page-item active"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">&raquo;</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

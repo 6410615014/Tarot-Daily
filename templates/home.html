@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+{% if show_onboarding %}
+<section class="card border-0 shadow-sm rounded-4 mb-4 onboarding-banner">
+  <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div>
+      <h5 class="mb-1">{% trans "Welcome to your first training session" %}</h5>
+      <p class="text-muted mb-0">{% trans "Start with a simple spread, write your interpretation first, then reveal meanings to compare your thinking." %}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-warning" href="{% url 'select_spread' %}">{% trans "Start Reading" %}</a>
+      <a class="btn btn-outline-dark" href="?onboarding=dismiss">{% trans "Dismiss" %}</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% if user.is_authenticated and is_training_user %}
+  <section class="hero-panel p-4 p-md-5 rounded-4 mb-4 home-hero-grid">
+    <div>
+      <p class="home-eyebrow mb-2">{% trans "Tarot Practice Studio" %}</p>
+      <h1 class="display-6 fw-bold">{% trans "Tarot Training Platform" %}</h1>
+      <p class="lead mb-4">{% trans "A Tarot Reading Assistant to help beginners practice interpretation with structure, reflection, and feedback." %}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-warning btn-lg" href="{% url 'select_spread' %}">{% trans "Start Reading" %}</a>
+        <a class="btn btn-outline-dark btn-lg" href="{% url 'quiz_mode' %}">{% trans "Quiz Mode" %}</a>
+        <a class="btn btn-outline-dark btn-lg" href="{% url 'journal' %}">{% trans "Tarot Journal" %}</a>
+      </div>
+    </div>
+
+    <div class="home-hero-side">
+      <div class="home-hero-visual" aria-hidden="true">
+        <div class="hero-card hero-card-a"></div>
+        <div class="hero-card hero-card-b"></div>
+        <div class="hero-card hero-card-c"></div>
+        <div class="hero-glow"></div>
+      </div>
+
+      <div class="home-stat-pill">
+        <span class="home-stat-number">78</span>
+        <span class="home-stat-label">{% trans "Cards in the library" %}</span>
+      </div>
+      <div class="home-stat-pill">
+        <span class="home-stat-number">4</span>
+        <span class="home-stat-label">{% trans "Spread layouts" %}</span>
+      </div>
+      <div class="home-stat-pill">
+        <span class="home-stat-number">2</span>
+        <span class="home-stat-label">{% trans "Languages (Thai / English)" %}</span>
+      </div>
+      <div class="home-mini-note">
+        {% trans "Practice with both quick daily draws and deeper sessions with progress notes." %}
+      </div>
+    </div>
+  </section>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "1. Select Spread" %}</h5>
+          <p class="text-muted">{% trans "Choose 1, 3, 5, or 10-card layouts designed for structured practice." %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "2. Input Real Draw" %}</h5>
+          <p class="text-muted">{% trans "Enter cards you physically drew and set orientation as upright or reversed." %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "3. Train and Reflect" %}</h5>
+          <p class="text-muted">{% trans "Write your interpretation first, then reveal meanings and save progress in your journal." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="home-feature-strip card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-4 p-md-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7">
+          <h3 class="mb-2">{% trans "Why Structured Practice Matters" %}</h3>
+          <p class="text-muted mb-0">
+            {% trans "Better tarot reading comes from contextual interpretation, not only memorizing meanings." %}
+            {% trans "This platform guides your thinking step by step and helps you review your growth over time." %}
+          </p>
+        </div>
+        <div class="col-lg-5">
+          <div class="home-quick-grid">
+            <a class="home-quick-item" href="{% url 'daily_card' %}">
+              <span class="home-quick-title">{% trans "Daily Draw" %}</span>
+              <span class="home-quick-desc">{% trans "Interactive daily draw" %}</span>
+            </a>
+            <a class="home-quick-item" href="{% url 'journal' %}">
+              <span class="home-quick-title">{% trans "Tarot Journal" %}</span>
+              <span class="home-quick-desc">{% trans "Save interpretations and reflections" %}</span>
+            </a>
+            <a class="home-quick-item" href="{% url 'card_library' %}">
+              <span class="home-quick-title">{% trans "Card Detail" %}</span>
+              <span class="home-quick-desc">{% trans "Explore in-depth meanings" %}</span>
+            </a>
+            <a class="home-quick-item" href="{% url 'select_spread' %}">
+              <span class="home-quick-title">{% trans "Start Session" %}</span>
+              <span class="home-quick-desc">{% trans "Begin a spread practice session" %}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% else %}
+  <section class="hero-panel p-4 p-md-5 rounded-4 mb-4 home-hero-grid">
+    <div>
+      <p class="home-eyebrow mb-2">Tarot Daily</p>
+      <h1 class="display-6 fw-bold">{% trans "Simple tarot guidance for everyday life." %}</h1>
+      <p class="lead mb-4">{% trans "Get quick daily guidance, explore card meanings, and do self-readings without training workflow complexity." %}</p>
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-warning btn-lg" href="{% url 'daily_card' %}">{% trans "Daily Card" %}</a>
+        <a class="btn btn-outline-dark btn-lg" href="{% url 'self_reading' %}">{% trans "Self Reading" %}</a>
+        <a class="btn btn-outline-dark btn-lg" href="{% url 'card_library' %}">{% trans "Card Library" %}</a>
+      </div>
+    </div>
+
+    <div class="home-hero-side">
+      <div class="home-stat-pill">
+        <span class="home-stat-number">1</span>
+        <span class="home-stat-label">{% trans "Daily card ritual" %}</span>
+      </div>
+      <div class="home-stat-pill">
+        <span class="home-stat-number">3</span>
+        <span class="home-stat-label">{% trans "Self-reading spread options" %}</span>
+      </div>
+      <div class="home-stat-pill">
+        <span class="home-stat-number">78</span>
+        <span class="home-stat-label">{% trans "Cards to explore" %}</span>
+      </div>
+      <div class="home-mini-note">{% trans "Designed for everyday users who want insight fast and easy." %}</div>
+    </div>
+  </section>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "1. Draw Daily" %}</h5>
+          <p class="text-muted">{% trans "Pick one card in seconds and receive a short practical message for today." %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "2. Read Yourself" %}</h5>
+          <p class="text-muted">{% trans "Use guided self-reading spreads without needing to submit training notes." %}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <h5>{% trans "3. Learn Meanings" %}</h5>
+          <p class="text-muted">{% trans "Browse card details whenever you want extra context or deeper understanding." %}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-4 p-md-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h4 class="mb-1">{% trans "Want advanced practice tools?" %}</h4>
+        <p class="text-muted mb-0">{% trans "Switch to Training mode to unlock Quiz, Journal Insights, and structured reading workflows." %}</p>
+      </div>
+      {% if user.is_authenticated %}
+        <a class="btn btn-dark" href="{% url 'profile' %}">{% trans "Switch to Training Mode" %}</a>
+      {% else %}
+        <a class="btn btn-dark" href="{% url 'register' %}">{% trans "Create Account" %}</a>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

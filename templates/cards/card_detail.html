@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="card-detail-page detail-suit-{{ card.suit|default:'major' }}">
+<svg class="detail-icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="icon-core" viewBox="0 0 24 24">
+    <path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4-3.9-3.8 5.4-.8L12 3z" />
+  </symbol>
+  <symbol id="icon-life" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3.5 12h17M12 3a13.8 13.8 0 0 1 0 18M12 3a13.8 13.8 0 0 0 0 18" />
+  </symbol>
+  <symbol id="icon-self" viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 19c1.9-3.3 4-4.9 7-4.9s5.1 1.6 7 4.9" />
+  </symbol>
+  <symbol id="icon-education" viewBox="0 0 24 24">
+    <path d="M4.5 6.5h6.2c1.4 0 2.6.4 3.3 1.1v9.9c-.7-.7-1.9-1.1-3.3-1.1H4.5z" />
+    <path d="M19.5 6.5h-6.2c-1.4 0-2.6.4-3.3 1.1v9.9c.7-.7 1.9-1.1 3.3-1.1h6.2z" />
+  </symbol>
+  <symbol id="icon-career" viewBox="0 0 24 24">
+    <rect x="3" y="7" width="18" height="12" rx="2" />
+    <path d="M9 7V5.8C9 4.8 9.8 4 10.8 4h2.4C14.2 4 15 4.8 15 5.8V7M3 12h18" />
+  </symbol>
+  <symbol id="icon-finance" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="6.2" rx="6.5" ry="2.7" />
+    <path d="M5.5 6.2v4.1c0 1.5 2.9 2.7 6.5 2.7s6.5-1.2 6.5-2.7V6.2" />
+    <path d="M5.5 10.3v4.1c0 1.5 2.9 2.7 6.5 2.7s6.5-1.2 6.5-2.7v-4.1" />
+  </symbol>
+  <symbol id="icon-love" viewBox="0 0 24 24">
+    <path d="M12 20s-6.8-4.3-8.8-8.1A5.2 5.2 0 0 1 12 6a5.2 5.2 0 0 1 8.8 5.9C18.8 15.7 12 20 12 20z" />
+  </symbol>
+  <symbol id="icon-relationship" viewBox="0 0 24 24">
+    <path d="M9.2 14.8l-1.6 1.6a3 3 0 1 1-4.2-4.2l1.6-1.6" />
+    <path d="M14.8 9.2l1.6-1.6a3 3 0 1 1 4.2 4.2l-1.6 1.6" />
+    <path d="M8.5 15.5l7-7" />
+  </symbol>
+  <symbol id="icon-summary" viewBox="0 0 24 24">
+    <circle cx="12" cy="13" r="5.7" />
+    <path d="M9 13a3 3 0 0 0 6 0M7 19h10M8.3 21h7.4" />
+  </symbol>
+</svg>
+<section class="card-detail-hero rounded-4 p-3 p-md-4 mb-4 reveal-on-scroll reveal-delay-1 is-visible wow-reveal-card" data-card-detail-hero data-suit="{{ card.suit|default:'major' }}">
+  <span class="detail-orb detail-orb-a"></span>
+  <span class="detail-orb detail-orb-b"></span>
+  <span class="detail-orb detail-orb-c"></span>
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-4">
+      <div class="card-detail-image-wrap detail-parallax-target">
+        {% if card.display_image_url %}
+          <img src="{{ card.display_image_url }}" class="card-detail-image" alt="{{ card.name }}" loading="lazy">
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <p class="card-detail-kicker mb-2">{% trans "Card Detail" %}</p>
+      <h2 class="mb-1">{{ card.name }}</h2>
+      {% if card.thai_pronunciation %}
+        <p class="thai-reading mb-3">{{ card.thai_pronunciation }}</p>
+      {% endif %}
+
+      <div class="card-detail-meta mb-3">
+        <span class="detail-chip">{{ card.get_arcana_type_display }}</span>
+        {% if card.suit %}
+          <span class="detail-chip">{{ card.get_suit_display }}</span>
+        {% endif %}
+      </div>
+
+      <div class="card-detail-keyword-box mb-3">
+        <h6 class="mb-2">{% trans "Keywords" %}</h6>
+        <p class="mb-0">{{ detail.full_keywords }}</p>
+      </div>
+
+      <div class="card-detail-symbol-strip">
+        {% for item in detail.symbolism %}
+          <span class="symbol-pill">{{ item }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-flow mb-4">
+  <div class="detail-flow-main reveal-on-scroll reveal-delay-1 wow-reveal-card">
+    <article class="card border-0 shadow-sm detail-panel detail-panel-core detail-flow-spotlight">
+      <div class="card-body p-4 p-md-5">
+        <div class="detail-panel-head mb-2">
+          <span class="detail-panel-badge" aria-hidden="true" title="Core"><svg class="detail-panel-icon"><use href="#icon-core" /></svg></span>
+          <h4 class="mb-0">{% trans "Core Card Meaning" %}</h4>
+        </div>
+        <p class="mb-3">{{ detail.core_meaning }}</p>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-panel-head mt-3 mb-2">
+          <span class="detail-panel-badge" aria-hidden="true" title="Life"><svg class="detail-panel-icon"><use href="#icon-life" /></svg></span>
+          <h4 class="mb-0">{% trans "General Situation" %}</h4>
+        </div>
+        <p class="mb-0">{{ detail.life_situation }}</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="detail-flow-side">
+    <article class="card border-0 shadow-sm detail-panel detail-flow-mini reveal-on-scroll reveal-delay-2 wow-reveal-card">
+      <div class="card-body p-4">
+        <div class="detail-panel-head">
+          <span class="detail-panel-badge" aria-hidden="true" title="Self"><svg class="detail-panel-icon"><use href="#icon-self" /></svg></span>
+          <h4 class="mb-0">{% trans "Personality Traits" %}</h4>
+        </div>
+        <p class="mb-0">{{ detail.personality }}</p>
+      </div>
+    </article>
+
+    <article class="card border-0 shadow-sm detail-panel detail-flow-mini reveal-on-scroll reveal-delay-3 wow-reveal-card">
+      <div class="card-body p-4">
+        <div class="detail-panel-head">
+          <span class="detail-panel-badge" aria-hidden="true" title="Education"><svg class="detail-panel-icon"><use href="#icon-education" /></svg></span>
+          <h4 class="mb-0">{% trans "Education" %}</h4>
+        </div>
+        <p class="mb-0">{{ detail.education }}</p>
+      </div>
+    </article>
+
+    <article class="card border-0 shadow-sm detail-panel detail-flow-mini reveal-on-scroll reveal-delay-1 wow-reveal-card">
+      <div class="card-body p-4">
+        <div class="detail-panel-head">
+          <span class="detail-panel-badge" aria-hidden="true" title="Career"><svg class="detail-panel-icon"><use href="#icon-career" /></svg></span>
+          <h4 class="mb-0">{% trans "Career" %}</h4>
+        </div>
+        <p class="mb-0">{{ detail.career }}</p>
+      </div>
+    </article>
+  </div>
+
+  <article class="card border-0 shadow-sm detail-panel detail-panel-finance detail-flow-finance reveal-on-scroll reveal-delay-2 wow-reveal-card">
+    <div class="card-body p-4">
+      <div class="detail-panel-head">
+        <span class="detail-panel-badge" aria-hidden="true" title="Finance"><svg class="detail-panel-icon"><use href="#icon-finance" /></svg></span>
+        <h4 class="mb-0">{% trans "Finance" %}</h4>
+      </div>
+      <p class="mb-0">{{ detail.finance }}</p>
+    </div>
+  </article>
+
+  <article class="card border-0 shadow-sm detail-panel detail-panel-love-single detail-flow-single reveal-on-scroll reveal-delay-3 wow-reveal-card">
+    <div class="card-body p-4">
+      <div class="detail-panel-head">
+        <span class="detail-panel-badge" aria-hidden="true" title="Love"><svg class="detail-panel-icon"><use href="#icon-love" /></svg></span>
+        <h4 class="mb-0">{% trans "Love for Singles" %}</h4>
+      </div>
+      <p class="mb-0">{{ detail.love_single }}</p>
+    </div>
+  </article>
+
+  <article class="card border-0 shadow-sm detail-panel detail-panel-love detail-flow-closing reveal-on-scroll reveal-delay-1 wow-reveal-card">
+    <div class="card-body p-4 p-md-5">
+      <div class="detail-panel-head mb-2">
+        <span class="detail-panel-badge" aria-hidden="true" title="Relationship"><svg class="detail-panel-icon"><use href="#icon-relationship" /></svg></span>
+        <h4 class="mb-0">{% trans "Love in Relationships" %}</h4>
+      </div>
+      <p>{{ detail.love_relationship }}</p>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-panel-head mt-3 mb-2">
+        <span class="detail-panel-badge" aria-hidden="true" title="Summary"><svg class="detail-panel-icon"><use href="#icon-summary" /></svg></span>
+        <h4 class="mb-0">{% trans "Interpretation Summary" %}</h4>
+      </div>
+      <p class="mb-0">{{ detail.summary }}</p>
+    </div>
+  </article>
+</section>
+
+<div class="card-detail-nav d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 reveal-on-scroll reveal-delay-2 wow-reveal-card">
+  <a href="{% url 'card_library' %}" class="btn btn-dark">{% trans "Back to Card Library" %}</a>
+  <div class="d-flex flex-wrap gap-2 ms-auto">
+    {% if prev_card %}
+      <a href="{% url 'card_detail' prev_card.id %}" class="btn btn-outline-dark">&larr; {% trans "Previous Card" %}</a>
+    {% endif %}
+    {% if next_card %}
+      <a href="{% url 'card_detail' next_card.id %}" class="btn btn-outline-dark">{% trans "Next Card" %} &rarr;</a>
+    {% endif %}
+  </div>
+</div>
+</div>
+{% endblock %}
